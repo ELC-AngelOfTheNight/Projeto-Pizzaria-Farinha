@@ -6,43 +6,86 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>941</width>
-    <height>555</height>
+    <width>1120</width>
+    <height>680</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Gerenciador de Contas</string>
+   <string>Painel Administrativo - Sistema Delivery</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">QWidget{ background: lightblue; color: black; } QLabel{ font-size: 14px; font-weight: bold; color: black; }</string>
+   <string notr="true">QWidget {
+    background: lightblue;
+    color: #1a252f;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+QLabel {
+    font-size: 13px;
+    font-weight: bold;
+    color: #1a252f;
+}
+QLineEdit, QComboBox, QTextEdit {
+    background: white;
+    color: black;
+    border: 1px solid #7f8c8d;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 13px;
+}
+QTableWidget {
+    background: white;
+    color: black;
+    selection-background-color: #2980b9;
+    selection-color: white;
+    gridline-color: #dcdde1;
+}
+QTabWidget::pane {
+    border: 2px solid #2980b9;
+    background: #dff0f7;
+    border-radius: 6px;
+}
+QTabBar::tab {
+    background: #7fb3d5;
+    color: #1a252f;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 10px 22px;
+    margin-right: 4px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+}
+QTabBar::tab:selected {
+    background: #2980b9;
+    color: white;
+}</string>
   </property>
-  <widget class="QLabel" name="label">
+  <widget class="QLabel" name="label_titulo">
    <property name="geometry">
     <rect>
      <x>20</x>
-     <y>20</y>
-     <width>431</width>
-     <height>40</height>
+     <y>12</y>
+     <width>520</width>
+     <height>38</height>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">font: 24pt &quot;MS Shell Dlg 2&quot;; color: black;</string>
+    <string notr="true">font-size: 24px; font-weight: bold; color: #1f618d;</string>
    </property>
    <property name="text">
-    <string>GERENCIADOR DE USUÁRIOS</string>
+    <string>PAINEL ADMINISTRATIVO</string>
    </property>
   </widget>
   <widget class="QLabel" name="lbl_usuario_logado">
    <property name="geometry">
     <rect>
-     <x>500</x>
-     <y>25</y>
-     <width>420</width>
+     <x>550</x>
+     <y>16</y>
+     <width>380</width>
      <height>30</height>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">color: #2c3e50; font-size: 16px; font-weight: bold;</string>
+    <string notr="true">color: #2c3e50; font-size: 15px; font-weight: bold;</string>
    </property>
    <property name="text">
     <string>👤 Logado como: </string>
@@ -51,225 +94,380 @@
     <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
    </property>
   </widget>
-  <widget class="QTableWidget" name="tabela_usuarios">
-   <property name="geometry">
-    <rect>
-     <x>350</x>
-     <y>80</y>
-     <width>571</width>
-     <height>451</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">background: white; color: black; selection-background-color: #3498db; selection-color: white;</string>
-   </property>
-   <column>
-    <property name="text">
-     <string>ID</string>
-    </property>
-   </column>
-   <column>
-    <property name="text">
-     <string>Usuário</string>
-    </property>
-   </column>
-   <column>
-    <property name="text">
-     <string>E-mail</string>
-    </property>
-   </column>
-   <column>
-    <property name="text">
-     <string>Senha</string>
-    </property>
-   </column>
-  </widget>
-  <widget class="QLabel" name="lbl_id">
-   <property name="geometry">
-    <rect>
-     <x>20</x>
-     <y>80</y>
-     <width>311</width>
-     <height>20</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>ID (Automático para novos):</string>
-   </property>
-  </widget>
-  <widget class="QLineEdit" name="txt_id">
-   <property name="geometry">
-    <rect>
-     <x>20</x>
-     <y>100</y>
-     <width>311</width>
-     <height>30</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string>background: #e0e0e0; color: black;</string>
-   </property>
-   <property name="readOnly">
-    <bool>true</bool>
-   </property>
-  </widget>
-  <widget class="QLabel" name="lbl_usuario">
-   <property name="geometry">
-    <rect>
-     <x>20</x>
-     <y>140</y>
-     <width>311</width>
-     <height>20</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Usuário:</string>
-   </property>
-  </widget>
-  <widget class="QLineEdit" name="txt_usuario">
-   <property name="geometry">
-    <rect>
-     <x>20</x>
-     <y>160</y>
-     <width>311</width>
-     <height>30</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string>background: white; color: black;</string>
-   </property>
-  </widget>
-  <widget class="QLabel" name="lbl_email">
-   <property name="geometry">
-    <rect>
-     <x>20</x>
-     <y>200</y>
-     <width>311</width>
-     <height>20</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>E-mail:</string>
-   </property>
-  </widget>
-  <widget class="QLineEdit" name="txt_email">
-   <property name="geometry">
-    <rect>
-     <x>20</x>
-     <y>220</y>
-     <width>311</width>
-     <height>30</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string>background: white; color: black;</string>
-   </property>
-  </widget>
-  <widget class="QLabel" name="lbl_senha">
-   <property name="geometry">
-    <rect>
-     <x>20</x>
-     <y>260</y>
-     <width>311</width>
-     <height>20</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Senha:</string>
-   </property>
-  </widget>
-  <widget class="QLineEdit" name="txt_senha">
-   <property name="geometry">
-    <rect>
-     <x>20</x>
-     <y>280</y>
-     <width>311</width>
-     <height>30</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string>background: white; color: black;</string>
-   </property>
-  </widget>
-  <widget class="QPushButton" name="btn_adicionar">
-   <property name="geometry">
-    <rect>
-     <x>20</x>
-     <y>340</y>
-     <width>150</width>
-     <height>40</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string>background-color: #27ae60; color: white; font-weight: bold; border-radius: 5px;</string>
-   </property>
-   <property name="text">
-    <string>ADICIONAR</string>
-   </property>
-  </widget>
-  <widget class="QPushButton" name="btn_atualizar">
-   <property name="geometry">
-    <rect>
-     <x>180</x>
-     <y>340</y>
-     <width>150</width>
-     <height>40</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string>background-color: #f39c12; color: white; font-weight: bold; border-radius: 5px;</string>
-   </property>
-   <property name="text">
-    <string>ATUALIZAR</string>
-   </property>
-  </widget>
-  <widget class="QPushButton" name="btn_deletar">
-   <property name="geometry">
-    <rect>
-     <x>20</x>
-     <y>390</y>
-     <width>150</width>
-     <height>40</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string>background-color: #e74c3c; color: white; font-weight: bold; border-radius: 5px;</string>
-   </property>
-   <property name="text">
-    <string>DELETAR</string>
-   </property>
-  </widget>
-  <widget class="QPushButton" name="btn_limpar">
-   <property name="geometry">
-    <rect>
-     <x>180</x>
-     <y>390</y>
-     <width>150</width>
-     <height>40</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string>background-color: #7f8c8d; color: white; font-weight: bold; border-radius: 5px;</string>
-   </property>
-   <property name="text">
-    <string>LIMPAR CAMPOS</string>
-   </property>
-  </widget>
   <widget class="QPushButton" name="btn_sair">
    <property name="geometry">
     <rect>
-     <x>20</x>
-     <y>490</y>
-     <width>311</width>
-     <height>40</height>
+     <x>950</x>
+     <y>14</y>
+     <width>150</width>
+     <height>34</height>
     </rect>
    </property>
    <property name="styleSheet">
-    <string>background-color: #34495e; color: white; font-weight: bold; border-radius: 5px;</string>
+    <string notr="true">background-color: #34495e; color: white; font-weight: bold; border-radius: 6px;</string>
    </property>
    <property name="text">
     <string>SAIR (LOGOUT)</string>
    </property>
+  </widget>
+  <widget class="QTabWidget" name="tabWidget">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>60</y>
+     <width>1080</width>
+     <height>600</height>
+    </rect>
+   </property>
+   <property name="currentIndex">
+    <number>0</number>
+   </property>
+
+   <!-- ABA 1: CLIENTES -->
+   <widget class="QWidget" name="tab_clientes">
+    <attribute name="title">
+     <string>👥 Clientes (CRUD)</string>
+    </attribute>
+    <widget class="QLabel" name="lbl_busca_cli">
+     <property name="geometry">
+      <rect>
+       <x>360</x>
+       <y>15</y>
+       <width>140</width>
+       <height>28</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Filtrar Clientes:</string>
+     </property>
+    </widget>
+    <widget class="QComboBox" name="cmb_filtro_cliente">
+     <property name="geometry">
+      <rect>
+       <x>480</x>
+       <y>15</y>
+       <width>140</width>
+       <height>30</height>
+      </rect>
+     </property>
+     <item><property name="text"><string>Todos os campos</string></property></item>
+     <item><property name="text"><string>Nome</string></property></item>
+     <item><property name="text"><string>E-mail</string></property></item>
+     <item><property name="text"><string>Telefone</string></property></item>
+     <item><property name="text"><string>ID</string></property></item>
+    </widget>
+    <widget class="QLineEdit" name="txt_busca_cliente">
+     <property name="geometry">
+      <rect>
+       <x>630</x>
+       <y>15</y>
+       <width>430</width>
+       <height>30</height>
+      </rect>
+     </property>
+     <property name="placeholderText">
+      <string>Digite para pesquisar clientes em tempo real...</string>
+     </property>
+    </widget>
+    <widget class="QTableWidget" name="tabela_clientes">
+     <property name="geometry">
+      <rect>
+       <x>360</x>
+       <y>55</y>
+       <width>700</width>
+       <height>490</height>
+      </rect>
+     </property>
+     <column><property name="text"><string>ID</string></property></column>
+     <column><property name="text"><string>Nome</string></property></column>
+     <column><property name="text"><string>E-mail</string></property></column>
+     <column><property name="text"><string>Senha</string></property></column>
+     <column><property name="text"><string>Telefone</string></property></column>
+     <column><property name="text"><string>Endereço</string></property></column>
+    </widget>
+    <widget class="QLabel" name="lbl_cli_id">
+     <property name="geometry"><rect><x>20</x><y>15</y><width>320</width><height>20</height></rect></property>
+     <property name="text"><string>ID Cliente (Automático):</string></property>
+    </widget>
+    <widget class="QLineEdit" name="txt_cli_id">
+     <property name="geometry"><rect><x>20</x><y>37</y><width>320</width><height>28</height></rect></property>
+     <property name="styleSheet"><string>background: #e0e0e0;</string></property>
+     <property name="readOnly"><bool>true</bool></property>
+    </widget>
+    <widget class="QLabel" name="lbl_cli_nome">
+     <property name="geometry"><rect><x>20</x><y>72</y><width>320</width><height>20</height></rect></property>
+     <property name="text"><string>Nome Completo:</string></property>
+    </widget>
+    <widget class="QLineEdit" name="txt_cli_nome">
+     <property name="geometry"><rect><x>20</x><y>94</y><width>320</width><height>28</height></rect></property>
+    </widget>
+    <widget class="QLabel" name="lbl_cli_email">
+     <property name="geometry"><rect><x>20</x><y>129</y><width>320</width><height>20</height></rect></property>
+     <property name="text"><string>E-mail:</string></property>
+    </widget>
+    <widget class="QLineEdit" name="txt_cli_email">
+     <property name="geometry"><rect><x>20</x><y>151</y><width>320</width><height>28</height></rect></property>
+    </widget>
+    <widget class="QLabel" name="lbl_cli_senha">
+     <property name="geometry"><rect><x>20</x><y>186</y><width>320</width><height>20</height></rect></property>
+     <property name="text"><string>Senha:</string></property>
+    </widget>
+    <widget class="QLineEdit" name="txt_cli_senha">
+     <property name="geometry"><rect><x>20</x><y>208</y><width>320</width><height>28</height></rect></property>
+    </widget>
+    <widget class="QLabel" name="lbl_cli_tel">
+     <property name="geometry"><rect><x>20</x><y>243</y><width>320</width><height>20</height></rect></property>
+     <property name="text"><string>Telefone:</string></property>
+    </widget>
+    <widget class="QLineEdit" name="txt_cli_telefone">
+     <property name="geometry"><rect><x>20</x><y>265</y><width>320</width><height>28</height></rect></property>
+    </widget>
+    <widget class="QLabel" name="lbl_cli_end">
+     <property name="geometry"><rect><x>20</x><y>300</y><width>320</width><height>20</height></rect></property>
+     <property name="text"><string>Endereço:</string></property>
+    </widget>
+    <widget class="QLineEdit" name="txt_cli_endereco">
+     <property name="geometry"><rect><x>20</x><y>322</y><width>320</width><height>28</height></rect></property>
+    </widget>
+    <widget class="QPushButton" name="btn_cli_adicionar">
+     <property name="geometry"><rect><x>20</x><y>375</y><width>155</width><height>38</height></rect></property>
+     <property name="styleSheet"><string>background-color: #27ae60; color: white; font-weight: bold; border-radius: 5px;</string></property>
+     <property name="text"><string>ADICIONAR</string></property>
+    </widget>
+    <widget class="QPushButton" name="btn_cli_atualizar">
+     <property name="geometry"><rect><x>185</x><y>375</y><width>155</width><height>38</height></rect></property>
+     <property name="styleSheet"><string>background-color: #f39c12; color: white; font-weight: bold; border-radius: 5px;</string></property>
+     <property name="text"><string>ATUALIZAR</string></property>
+    </widget>
+    <widget class="QPushButton" name="btn_cli_deletar">
+     <property name="geometry"><rect><x>20</x><y>425</y><width>155</width><height>38</height></rect></property>
+     <property name="styleSheet"><string>background-color: #e74c3c; color: white; font-weight: bold; border-radius: 5px;</string></property>
+     <property name="text"><string>DELETAR</string></property>
+    </widget>
+    <widget class="QPushButton" name="btn_cli_limpar">
+     <property name="geometry"><rect><x>185</x><y>425</y><width>155</width><height>38</height></rect></property>
+     <property name="styleSheet"><string>background-color: #7f8c8d; color: white; font-weight: bold; border-radius: 5px;</string></property>
+     <property name="text"><string>LIMPAR</string></property>
+    </widget>
+   </widget>
+
+   <!-- ABA 2: CARDÁPIO -->
+   <widget class="QWidget" name="tab_cardapio">
+    <attribute name="title">
+     <string>🍔 Cardápio &amp; Fotos</string>
+    </attribute>
+    <widget class="QLabel" name="lbl_prod_id">
+     <property name="geometry"><rect><x>20</x><y>12</y><width>150</width><height>20</height></rect></property>
+     <property name="text"><string>ID Produto:</string></property>
+    </widget>
+    <widget class="QLineEdit" name="txt_prod_id">
+     <property name="geometry"><rect><x>20</x><y>34</y><width>150</width><height>28</height></rect></property>
+     <property name="styleSheet"><string>background: #e0e0e0;</string></property>
+     <property name="readOnly"><bool>true</bool></property>
+    </widget>
+    <widget class="QLabel" name="lbl_prod_cat">
+     <property name="geometry"><rect><x>180</x><y>12</y><width>170</width><height>20</height></rect></property>
+     <property name="text"><string>Categoria:</string></property>
+    </widget>
+    <widget class="QComboBox" name="cmb_prod_categoria">
+     <property name="geometry"><rect><x>180</x><y>34</y><width>170</width><height>28</height></rect></property>
+     <item><property name="text"><string>Lanches</string></property></item>
+     <item><property name="text"><string>Pizzas</string></property></item>
+     <item><property name="text"><string>Pratos</string></property></item>
+     <item><property name="text"><string>Bebidas</string></property></item>
+     <item><property name="text"><string>Sobremesas</string></property></item>
+    </widget>
+    <widget class="QLabel" name="lbl_prod_nome">
+     <property name="geometry"><rect><x>20</x><y>70</y><width>330</width><height>20</height></rect></property>
+     <property name="text"><string>Nome do Item:</string></property>
+    </widget>
+    <widget class="QLineEdit" name="txt_prod_nome">
+     <property name="geometry"><rect><x>20</x><y>92</y><width>330</width><height>28</height></rect></property>
+    </widget>
+    <widget class="QLabel" name="lbl_prod_preco">
+     <property name="geometry"><rect><x>20</x><y>128</y><width>330</width><height>20</height></rect></property>
+     <property name="text"><string>Preço (R$):</string></property>
+    </widget>
+    <widget class="QLineEdit" name="txt_prod_preco">
+     <property name="geometry"><rect><x>20</x><y>150</y><width>330</width><height>28</height></rect></property>
+     <property name="placeholderText"><string>Ex: 29.90</string></property>
+    </widget>
+    <widget class="QLabel" name="lbl_prod_desc">
+     <property name="geometry"><rect><x>20</x><y>186</y><width>330</width><height>20</height></rect></property>
+     <property name="text"><string>Descrição / Ingredientes:</string></property>
+    </widget>
+    <widget class="QLineEdit" name="txt_prod_descricao">
+     <property name="geometry"><rect><x>20</x><y>208</y><width>330</width><height>28</height></rect></property>
+    </widget>
+    <widget class="QLabel" name="lbl_prod_img">
+     <property name="geometry"><rect><x>20</x><y>244</y><width>330</width><height>20</height></rect></property>
+     <property name="text"><string>Caminho da Foto:</string></property>
+    </widget>
+    <widget class="QLineEdit" name="txt_prod_imagem">
+     <property name="geometry"><rect><x>20</x><y>266</y><width>210</width><height>28</height></rect></property>
+     <property name="readOnly"><bool>true</bool></property>
+    </widget>
+    <widget class="QPushButton" name="btn_selecionar_foto">
+     <property name="geometry"><rect><x>235</x><y>266</y><width>115</width><height>28</height></rect></property>
+     <property name="styleSheet"><string>background-color: #2980b9; color: white; font-weight: bold; border-radius: 4px;</string></property>
+     <property name="text"><string>📷 ANEXAR</string></property>
+    </widget>
+    <widget class="QLabel" name="lbl_preview_imagem">
+     <property name="geometry"><rect><x>20</x><y>304</y><width>330</width><height>130</height></rect></property>
+     <property name="styleSheet"><string>background: white; border: 1px dashed #7f8c8d; color: #7f8c8d;</string></property>
+     <property name="text"><string>Pré-visualização da foto</string></property>
+     <property name="alignment"><set>Qt::AlignCenter</set></property>
+    </widget>
+    <widget class="QPushButton" name="btn_prod_adicionar">
+     <property name="geometry"><rect><x>20</x><y>448</y><width>160</width><height>38</height></rect></property>
+     <property name="styleSheet"><string>background-color: #27ae60; color: white; font-weight: bold; border-radius: 5px;</string></property>
+     <property name="text"><string>ADICIONAR ITEM</string></property>
+    </widget>
+    <widget class="QPushButton" name="btn_prod_atualizar">
+     <property name="geometry"><rect><x>190</x><y>448</y><width>160</width><height>38</height></rect></property>
+     <property name="styleSheet"><string>background-color: #f39c12; color: white; font-weight: bold; border-radius: 5px;</string></property>
+     <property name="text"><string>ATUALIZAR / PREÇO</string></property>
+    </widget>
+    <widget class="QPushButton" name="btn_prod_deletar">
+     <property name="geometry"><rect><x>20</x><y>496</y><width>160</width><height>38</height></rect></property>
+     <property name="styleSheet"><string>background-color: #e74c3c; color: white; font-weight: bold; border-radius: 5px;</string></property>
+     <property name="text"><string>EXCLUIR ITEM</string></property>
+    </widget>
+    <widget class="QPushButton" name="btn_prod_limpar">
+     <property name="geometry"><rect><x>190</x><y>496</y><width>160</width><height>38</height></rect></property>
+     <property name="styleSheet"><string>background-color: #7f8c8d; color: white; font-weight: bold; border-radius: 5px;</string></property>
+     <property name="text"><string>LIMPAR</string></property>
+    </widget>
+    <widget class="QTableWidget" name="tabela_cardapio">
+     <property name="geometry"><rect><x>370</x><y>20</y><width>690</width><height>520</height></rect></property>
+     <column><property name="text"><string>ID</string></property></column>
+     <column><property name="text"><string>Produto</string></property></column>
+     <column><property name="text"><string>Categoria</string></property></column>
+     <column><property name="text"><string>Preço (R$)</string></property></column>
+     <column><property name="text"><string>Descrição</string></property></column>
+     <column><property name="text"><string>Imagem</string></property></column>
+    </widget>
+   </widget>
+
+   <!-- ABA 3: PEDIDOS E MINI CHAT -->
+   <widget class="QWidget" name="tab_pedidos">
+    <attribute name="title">
+     <string>🛵 Pedidos &amp; Mini Chat</string>
+    </attribute>
+    <widget class="QLabel" name="lbl_filtro_ped">
+     <property name="geometry"><rect><x>20</x><y>15</y><width>120</width><height>28</height></rect></property>
+     <property name="text"><string>Filtrar Status:</string></property>
+    </widget>
+    <widget class="QComboBox" name="cmb_filtro_status">
+     <property name="geometry"><rect><x>130</x><y>15</y><width>180</width><height>30</height></rect></property>
+     <item><property name="text"><string>Todos</string></property></item>
+     <item><property name="text"><string>Na cozinha</string></property></item>
+     <item><property name="text"><string>Atrasado</string></property></item>
+     <item><property name="text"><string>Chegando</string></property></item>
+     <item><property name="text"><string>Entregue</string></property></item>
+    </widget>
+    <widget class="QPushButton" name="btn_atualizar_pedidos">
+     <property name="geometry"><rect><x>325</x><y>15</y><width>140</width><height>30</height></rect></property>
+     <property name="styleSheet"><string>background-color: #2980b9; color: white; font-weight: bold; border-radius: 5px;</string></property>
+     <property name="text"><string>🔄 Atualizar Lista</string></property>
+    </widget>
+    <widget class="QTableWidget" name="tabela_pedidos">
+     <property name="geometry"><rect><x>20</x><y>55</y><width>650</width><height>490</height></rect></property>
+     <column><property name="text"><string>Pedido #</string></property></column>
+     <column><property name="text"><string>Cliente</string></property></column>
+     <column><property name="text"><string>Itens</string></property></column>
+     <column><property name="text"><string>Total (R$)</string></property></column>
+     <column><property name="text"><string>Status</string></property></column>
+     <column><property name="text"><string>Data/Hora</string></property></column>
+    </widget>
+
+    <widget class="QLabel" name="lbl_pedido_selecionado">
+     <property name="geometry"><rect><x>690</x><y>10</y><width>370</width><height>24</height></rect></property>
+     <property name="styleSheet"><string>font-size: 15px; color: #1f618d;</string></property>
+     <property name="text"><string>Selecione um pedido na tabela ao lado</string></property>
+    </widget>
+    <widget class="QLabel" name="lbl_mudar_status">
+     <property name="geometry"><rect><x>690</x><y>40</y><width>120</width><height>28</height></rect></property>
+     <property name="text"><string>Status:</string></property>
+    </widget>
+    <widget class="QComboBox" name="cmb_status_pedido">
+     <property name="geometry"><rect><x>750</x><y>40</y><width>175</width><height>30</height></rect></property>
+     <item><property name="text"><string>Na cozinha</string></property></item>
+     <item><property name="text"><string>Atrasado</string></property></item>
+     <item><property name="text"><string>Chegando</string></property></item>
+     <item><property name="text"><string>Entregue</string></property></item>
+    </widget>
+    <widget class="QPushButton" name="btn_salvar_status">
+     <property name="geometry"><rect><x>932</x><y>40</y><width>128</width><height>30</height></rect></property>
+     <property name="styleSheet"><string>background-color: #27ae60; color: white; font-weight: bold; border-radius: 5px;</string></property>
+     <property name="text"><string>SALVAR STATUS</string></property>
+    </widget>
+    <widget class="QTextEdit" name="txt_detalhes_entrega">
+     <property name="geometry"><rect><x>690</x><y>78</y><width>370</width><height>85</height></rect></property>
+     <property name="readOnly"><bool>true</bool></property>
+     <property name="placeholderText"><string>Endereço de entrega, telefone e observações do pedido aparecerão aqui...</string></property>
+    </widget>
+    <widget class="QLabel" name="lbl_titulo_chat">
+     <property name="geometry"><rect><x>690</x><y>170</y><width>370</width><height>22</height></rect></property>
+     <property name="text"><string>💬 Mini Chat com o Cliente (Tempo Real):</string></property>
+    </widget>
+    <widget class="QTextEdit" name="txt_chat_historico">
+     <property name="geometry"><rect><x>690</x><y>196</y><width>370</width><height>304</height></rect></property>
+     <property name="readOnly"><bool>true</bool></property>
+     <property name="placeholderText"><string>Selecione um pedido para visualizar ou enviar mensagens ao cliente...</string></property>
+    </widget>
+    <widget class="QLineEdit" name="txt_chat_mensagem">
+     <property name="geometry"><rect><x>690</x><y>508</y><width>275</width><height>36</height></rect></property>
+     <property name="placeholderText"><string>Digite uma mensagem para o cliente...</string></property>
+    </widget>
+    <widget class="QPushButton" name="btn_chat_enviar">
+     <property name="geometry"><rect><x>972</x><y>508</y><width>88</width><height>36</height></rect></property>
+     <property name="styleSheet"><string>background-color: #2980b9; color: white; font-weight: bold; border-radius: 5px;</string></property>
+     <property name="text"><string>ENVIAR</string></property>
+    </widget>
+   </widget>
+
+   <!-- ABA 4: AVALIAÇÕES E FEEDBACKS -->
+   <widget class="QWidget" name="tab_avaliacoes">
+    <attribute name="title">
+     <string>⭐ Avaliações &amp; Feedbacks</string>
+    </attribute>
+    <widget class="QLabel" name="lbl_media_avaliacoes">
+     <property name="geometry"><rect><x>20</x><y>15</y><width>420</width><height>30</height></rect></property>
+     <property name="styleSheet"><string>font-size: 16px; color: #d35400;</string></property>
+     <property name="text"><string>⭐ Média Geral: 0.0 / 5.0 (0 avaliações)</string></property>
+    </widget>
+    <widget class="QComboBox" name="cmb_filtro_nota">
+     <property name="geometry"><rect><x>480</x><y>15</y><width>160</width><height>30</height></rect></property>
+     <item><property name="text"><string>Todas as notas</string></property></item>
+     <item><property name="text"><string>5 Estrelas</string></property></item>
+     <item><property name="text"><string>4 Estrelas</string></property></item>
+     <item><property name="text"><string>3 Estrelas</string></property></item>
+     <item><property name="text"><string>2 Estrelas</string></property></item>
+     <item><property name="text"><string>1 Estrela</string></property></item>
+    </widget>
+    <widget class="QLineEdit" name="txt_busca_avaliacao">
+     <property name="geometry"><rect><x>650</x><y>15</y><width>410</width><height>30</height></rect></property>
+     <property name="placeholderText"><string>Filtrar por cliente ou palavra-chave no feedback...</string></property>
+    </widget>
+    <widget class="QTableWidget" name="tabela_avaliacoes">
+     <property name="geometry"><rect><x>20</x><y>55</y><width>710</width><height>490</height></rect></property>
+     <column><property name="text"><string>ID</string></property></column>
+     <column><property name="text"><string>Cliente</string></property></column>
+     <column><property name="text"><string>Nota</string></property></column>
+     <column><property name="text"><string>Comentário / Feedback</string></property></column>
+     <column><property name="text"><string>Data</string></property></column>
+    </widget>
+    <widget class="QLabel" name="lbl_detalhe_fb">
+     <property name="geometry"><rect><x>745</x><y>55</y><width>315</width><height>25</height></rect></property>
+     <property name="text"><string>Leitura Completa do Feedback:</string></property>
+    </widget>
+    <widget class="QTextEdit" name="txt_detalhe_feedback">
+     <property name="geometry"><rect><x>745</x><y>85</y><width>315</width><height>460</height></rect></property>
+     <property name="readOnly"><bool>true</bool></property>
+     <property name="placeholderText"><string>Clique em uma avaliação na tabela para ler o feedback completo do cliente...</string></property>
+    </widget>
+   </widget>
   </widget>
  </widget>
  <resources/>
